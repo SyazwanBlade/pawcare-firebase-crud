@@ -1,0 +1,294 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Lab Submission - Flutter Application with Firebase Authentication and CRUD Operations</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Times New Roman", Times, serif; color: #111; font-size: 11pt; margin: 0; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- Cover sheet ---------- */
+  .head { display: flex; align-items: flex-end; justify-content: space-between;
+          border-bottom: 3px solid #c8c8c8; padding-bottom: 6px; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .uni { font-family: Arial, sans-serif; line-height: 1.05; }
+  .uni .big { font-size: 30pt; font-weight: 900; color: #23408e; letter-spacing: 1px; }
+  .uni .small { font-size: 6.5pt; color: #23408e; letter-spacing: .3px; }
+  .vbar { width: 2px; height: 52px; background: #111; margin: 0 6px; }
+  .fac { font-family: Arial, sans-serif; font-weight: 700; font-size: 8.5pt; color: #23408e; line-height: 1.2; }
+  .title-r { font-size: 15pt; font-weight: 700; color: #777; }
+  .bar { background: #d2d2d2; font-weight: 700; font-size: 13pt; padding: 5px 8px; margin: 14px 0 8px; }
+  table.det { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 11pt; }
+  table.det td { padding: 4px 6px; }
+  table.det td.v { background: #f1f1f1; }
+  p.just { text-align: justify; font-size: 10pt; line-height: 1.35; }
+  .box { border: 1px solid #111; padding: 4px 6px; font-size: 9pt; line-height: 1.3; text-align: justify; }
+  .box p { margin: 6px 0; }
+  table.sig { width: 100%; border-collapse: separate; border-spacing: 4px; margin-top: 8px; }
+  table.sig th { background: #d2d2d2; padding: 6px; font-size: 10.5pt; }
+  table.sig td { background: #f1f1f1; padding: 22px 8px; font-size: 10pt; }
+  table.sig td.n { background: none; width: 20px; }
+  h3 { margin: 14px 0 2px; font-size: 13pt; }
+
+  /* ---------- Report pages ---------- */
+  .rep { font-family: "Segoe UI", Arial, sans-serif; }
+  .rep h1 { font-size: 20pt; margin: 0 0 4px; color: #6a5aa8; }
+  .rep h2 { font-size: 13.5pt; margin: 14px 0 6px; color: #2e2a3b; border-left: 5px solid #8e7cc3; padding-left: 8px; }
+  .rep h4 { font-size: 11pt; margin: 0 0 6px; color: #6a5aa8; }
+  .rep p, .rep li { font-size: 10.5pt; line-height: 1.5; text-align: justify; }
+  .rep ul { margin: 4px 0; padding-left: 20px; }
+  .info { width: 100%; border-collapse: collapse; font-size: 11pt; }
+  .info td { border: 1px solid #ddd; padding: 7px 10px; vertical-align: top; }
+  .info td:first-child { width: 34%; background: #f4f0fc; font-weight: 600; }
+  .link { font-size: 12pt; word-break: break-all; }
+  .link a { color: #1a56c4; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .tbl th, .tbl td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tbl th { background: #8e7cc3; color: #fff; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f4f0fc; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; background: #f8f6fc; border: 1px solid #e4def4;
+        border-radius: 6px; padding: 8px 10px; line-height: 1.35; margin: 6px 0; white-space: pre-wrap; }
+  .shots { display: flex; gap: 8mm; justify-content: center; align-items: flex-start; }
+  figure { margin: 0; text-align: center; }
+  figure img { border: 1px solid #cfcfcf; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  figure.wide img { border-radius: 6px; max-width: 174mm; }
+  figcaption { font-size: 10pt; margin-top: 6px; }
+  figcaption b { color: #6a5aa8; }
+  .note { font-size: 9.5pt; color: #555; }
+  .lead { font-size: 10.5pt; color: #555; margin: 0 0 10px; }
+  .missing { width: 174mm; height: 90mm; border: 2px dashed #c9bfe6; border-radius: 8px; display: flex;
+             align-items: center; justify-content: center; color: #8e7cc3; font-size: 11pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1: COVER SHEET ===================== -->
+<div class="page">
+  <div class="head">
+    <div class="brand">
+      <div class="uni">
+        <div class="big">UNIMAS</div>
+        <div class="small">UNIVERSITI MALAYSIA SARAWAK</div>
+      </div>
+      <div class="vbar"></div>
+      <div class="fac">FACULTY OF<br>COMPUTER SCIENCE &amp;<br>INFORMATION TECHNOLOGY</div>
+    </div>
+    <div class="title-r">Assessment Cover Sheet</div>
+  </div>
+
+  <div class="bar">ASSESSMENT DETAILS</div>
+  <table class="det">
+    <tr><td style="width:22%">Course Code</td><td class="v" style="width:18%">TMA3084</td>
+        <td style="width:16%">Course Name</td><td class="v" colspan="2">Software Engineering Lab</td></tr>
+    <tr><td>Lecture Group</td><td class="v">G_02</td>
+        <td colspan="2">Assignment/Project Group No.</td><td class="v">T_05</td></tr>
+    <tr><td>Assignment/Project Title</td><td class="v" colspan="4">Flutter Application with Firebase Authentication and CRUD Operations</td></tr>
+    <tr><td>Due Date</td><td class="v">{{DUE_DATE}}</td>
+        <td colspan="2" style="text-align:right">Date Submitted</td><td class="v">{{SUBMIT_DATE}}</td></tr>
+  </table>
+
+  <p class="just">This cover sheet must be completed, signed and firmly attached to the front of the submission. All work must be submitted by
+  the due date. If an extension of work is granted, an assignment extension acknowledgement slip must be signed by the
+  lecturer/tutor and attached to assignment. Please note that is your responsibility to retain copies of your assignment.</p>
+
+  <div class="box">
+    <p style="margin-top:0">Please note that is your responsibility to retain copies of your assignment/project.<br>
+    <b><i>Plagiarism and Collusion are methods of cheating that falls under Peraturan Akademik University Malaysia Sarawak para 11: Etika Akademik</i></b></p>
+    <p><b>Plagiarism</b><br>Plagiarism is the presentation of work which has been copied in whole or part from another person's work, or from any other source such as
+    the internet, published books or periodicals without acknowledgement given in the text.</p>
+    <p><b>Collusion</b><br>Collusion is the presentation of work that is the result in whole or in part of unauthorized collaboration with another or persons.</p>
+    <p style="margin-bottom:0">Where there are reasonable grounds for believing that cheating has occurred, the only action that may be taken when plagiarism or collusion
+    is detected is for the staff member not to mark the item of work and to report or refer the matter to the Dean. This may result in work being
+    disallowed and given a fail grade or if the circumstances warrant, the matter may be referred to a Committee of inquiry for investigation.
+    Such investigation may result in the matter being referred to the University Discipline Committee, which has the power to exclude a student.</p>
+  </div>
+
+  <div class="bar" style="margin-top:22px">STUDENT(S) DETAILS &amp; DECLARATION</div>
+  <p class="just">I/We declare that this assessment item is my own work. I/We have not copied from any other students' work or from any other
+  sources except where due reference or acknowledgement is made explicitly in the text, nor has any part been written for me by
+  another person.</p>
+  <h3>Student signature(s)</h3>
+  <div style="font-size:10pt">I/we declare that I/we have read and understood the declaration.</div>
+  <table class="sig">
+    <tr><th colspan="2" style="width:58%">Student Name(s)</th><th style="width:14%">Matric No.</th><th>Signature(s)</th></tr>
+    <tr><td class="n">1.</td><td>SYAZWAN BIN SALLEH</td><td style="text-align:center">102208</td><td style="padding:4px 8px;text-align:center">{{SIGNATURE}}</td></tr>
+  </table>
+</div>
+
+<!-- ===================== PAGE 2: A, B, C ===================== -->
+<div class="page rep">
+  <h2 style="margin-top:0">A. Student Information</h2>
+  <table class="info">
+    <tr><td>Student Name</td><td>Syazwan Bin Salleh</td></tr>
+    <tr><td>Student ID</td><td>102208</td></tr>
+    <tr><td>Course / Subject</td><td>TMA3084 Software Engineering Lab</td></tr>
+    <tr><td>Group</td><td>G_02 / T_05</td></tr>
+  </table>
+
+  <h2>B. Project Information</h2>
+  <h1>PawCare</h1>
+  <div style="font-size:11pt;color:#555;margin-bottom:10px">A pet-care service manager built with Flutter and Firebase</div>
+  <table class="info">
+    <tr><td>Application Name</td><td>PawCare</td></tr>
+    <tr><td>Brief Description</td><td>PawCare lets pet-care providers manage the services they offer, such as grooming,
+      vet home visits, pet sitting, dog walking, training and pet taxi. Users create an account, log in, and then
+      add, view, edit and delete their services. Each service has a title, description, icon, category, price (RM),
+      duration and an open/paused status. Data updates live from the cloud, and each user only sees their own services.</td></tr>
+    <tr><td>Firebase Database Used</td><td><b>Cloud Firestore</b></td></tr>
+    <tr><td>Authentication</td><td>Firebase Authentication (Email/Password)</td></tr>
+    <tr><td>Framework / Language</td><td>Flutter / Dart</td></tr>
+  </table>
+
+  <h2>C. GitHub Repository Link</h2>
+  <div class="link"><a href="{{REPO_URL}}">{{REPO_URL}}</a></div>
+
+  <h2>Design</h2>
+  <p>The app uses a soft pastel palette: lavender as the main colour, with peach, mint, sky blue, rose and butter
+  yellow. Each service category has its own colour (Grooming = rose, Health = mint, Sitting = peach,
+  Walking = sky, Training = butter, Other = lavender), and the same colour is used on the card border, icon badge,
+  tag and filter chip. Headings use the rounded <i>Fredoka</i> font and body text uses <i>Nunito</i>. The
+  welcome and login pages have a background of pastel circles and scattered paw prints. Content is centred with a
+  maximum width, and the services grid adds more columns on wider screens, so the app also works on tablets and the web.</p>
+</div>
+
+<!-- ===================== PAGE 3: FEATURES + FIREBASE ===================== -->
+<div class="page rep">
+  <h2 style="margin-top:0">Features by Page</h2>
+  <table class="tbl">
+    <tr><th style="width:22%">Page</th><th>Functionality</th></tr>
+    <tr><td>1. Home / Startup</td><td>Welcome screen with a paw logo, tagline and category pills. <b>New User Account</b> opens the New Account page and <b>Login</b> opens the Login page.</td></tr>
+    <tr><td>2. New Account</td><td>Email, Password and Confirm Password fields. Checks that all fields are filled, that the email format is valid and that the passwords match. Includes a password strength meter and show/hide toggles. Registers the user with Firebase Authentication, shows a success or error message, then goes to Login with the email filled in. Has a <i>Log in</i> link.</td></tr>
+    <tr><td>3. Login</td><td>Checks the email and password fields. Signs in with Firebase Authentication and shows clear error messages (wrong password, no internet, too many attempts). Sends a password reset email from <i>Forgot password?</i>. Opens the Service page on success. Has a <i>Create an account</i> link.</td></tr>
+    <tr><td>4. Service (CRUD)</td><td><b>Create:</b> a bottom-sheet form for title, description, icon, category, price, duration and availability.<br>
+      <b>Read:</b> a live Firestore stream shown as a card grid, with summary counts (services / open / categories), search and category filters.<br>
+      <b>Update:</b> tap a card or choose <i>Edit</i> to change any field, or use <i>Mark unavailable</i> for a quick update.<br>
+      <b>Delete:</b> asks for confirmation in a dialog before removing the record.<br>
+      <b>Logout:</b> confirms first, signs out of Firebase and returns to the Home page.</td></tr>
+  </table>
+
+  <h2>Firestore Data Structure</h2>
+<pre>users/{uid}/services/{serviceId}
+  title: string          description: string     icon: string   (e.g. "grooming")
+  category: string       price: number (RM)      durationMins: int
+  available: bool        createdAt / updatedAt: timestamp</pre>
+
+  <h2>Firebase Security Rules</h2>
+  <p>A user can only read and write the services under their own <code>uid</code>. When a service is created or
+  updated, the rules also check that each field has the right type and a valid value. Everything else is denied.</p>
+<pre>match /users/{userId}/services/{serviceId} {
+  allow read, delete: if request.auth != null &amp;&amp; request.auth.uid == userId;
+  allow create, update: if request.auth != null &amp;&amp; request.auth.uid == userId
+    &amp;&amp; request.resource.data.title is string &amp;&amp; request.resource.data.title.size() &gt; 0
+    &amp;&amp; request.resource.data.price is number &amp;&amp; request.resource.data.price &gt;= 0
+    &amp;&amp; request.resource.data.durationMins is int &amp;&amp; request.resource.data.available is bool ...;
+}
+match /{document=**} { allow read, write: if false; }</pre>
+
+  <h2>Project Structure</h2>
+<pre>lib/main.dart  ·  theme/ (colours, fonts)  ·  models/ (ServiceItem)
+services/  auth_service (register, login, logout, reset) · service_repository (Firestore CRUD)
+screens/   home · register · login · services · service_form_sheet
+widgets/   paw_background · service_card · common      utils/  validators · service_catalog</pre>
+</div>
+
+<!-- ===================== D. SCREENSHOTS ===================== -->
+<div class="page rep">
+  <h2 style="margin-top:0">D. Application Screenshots</h2>
+  <div class="shots">
+    <figure><img src="../screenshots/01_home.png" style="height:180mm"><figcaption><b>Screenshot 1:</b> Home / Startup Page</figcaption></figure>
+    <figure><img src="../screenshots/03_register_filled.png" style="height:180mm"><figcaption><b>Screenshot 2:</b> New Account Page</figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <p class="lead">New Account validation: required fields, invalid email format and passwords that do not match.</p>
+  <div class="shots">
+    <figure><img src="../screenshots/02_register_validation.png" style="height:180mm"><figcaption><b>Screenshot 3:</b> Required-field errors</figcaption></figure>
+    <figure><img src="../screenshots/02b_register_mismatch.png" style="height:180mm"><figcaption><b>Screenshot 4:</b> Invalid email &amp; password mismatch</figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <p class="lead">After registering, the user is taken to the Login page with a success message. A wrong password shows an error.</p>
+  <div class="shots">
+    <figure><img src="../screenshots/04_login_after_register.png" style="height:180mm"><figcaption><b>Screenshot 5:</b> Login Page (account created)</figcaption></figure>
+    <figure><img src="../screenshots/05_login_error.png" style="height:180mm"><figcaption><b>Screenshot 6:</b> Login failed message</figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <p class="lead">Service Page right after the first login (no records yet), and the Service Page with records loaded from Firestore.</p>
+  <div class="shots">
+    <figure><img src="../screenshots/06_services_empty.png" style="height:180mm"><figcaption><b>Screenshot 7:</b> Service Page (empty)</figcaption></figure>
+    <figure><img src="../screenshots/09b_services_top.png" style="height:180mm"><figcaption><b>Screenshot 8:</b> Service Page</figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <h2 style="margin-top:0">Create Service Operation</h2>
+  <div class="shots">
+    <figure><img src="../screenshots/07_create_form.png" style="height:180mm"><figcaption><b>Screenshot 9:</b> Add service form<br><span class="note">title, description, price, duration, category, icon</span></figcaption></figure>
+    <figure><img src="../screenshots/08_create_success.png" style="height:180mm"><figcaption><b>Screenshot 10:</b> Service saved to Firestore<br><span class="note">success message shown</span></figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <h2 style="margin-top:0">Read / Display Service Operation</h2>
+  <div class="shots">
+    <figure><img src="../screenshots/09_services_list.png" style="height:225mm"><figcaption><b>Screenshot 11:</b> All services read from Firestore<br><span class="note">card list with icon, title, category, description, price, duration and status</span></figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <h2 style="margin-top:0">Update Service Operation</h2>
+  <p class="lead">“Morning Dog Walk” is edited to “Morning &amp; Evening Dog Walk”, with the price changed from RM 25 to RM 40 and the duration from 45 to 60 minutes.</p>
+  <div class="shots">
+    <figure><img src="../screenshots/10_update_before.png" style="height:165mm"><figcaption><b>Screenshot 12:</b> Edit form (before)</figcaption></figure>
+    <figure><img src="../screenshots/11_update_form.png" style="height:165mm"><figcaption><b>Screenshot 13:</b> Edit form (changed)</figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <div class="shots">
+    <figure><img src="../screenshots/12_update_success.png" style="height:235mm"><figcaption><b>Screenshot 14:</b> Updated record shown in the list<br><span class="note">“Morning &amp; Evening Dog Walk”, RM 40, 60 min</span></figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <h2 style="margin-top:0">Delete Service Operation</h2>
+  <div class="shots">
+    <figure><img src="../screenshots/14_delete_confirm.png" style="height:180mm"><figcaption><b>Screenshot 15:</b> Confirmation dialog</figcaption></figure>
+    <figure><img src="../screenshots/15_delete_success.png" style="height:180mm"><figcaption><b>Screenshot 16:</b> Record removed<br><span class="note">count drops from 7 to 6</span></figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <h2 style="margin-top:0">Additional Features</h2>
+  <div class="shots">
+    <figure><img src="../screenshots/16_filter_category.png" style="height:180mm"><figcaption><b>Screenshot 17:</b> Category filter</figcaption></figure>
+    <figure><img src="../screenshots/17_search.png" style="height:180mm"><figcaption><b>Screenshot 18:</b> Search</figcaption></figure>
+  </div>
+</div>
+
+<div class="page rep">
+  <h2 style="margin-top:0">Logout</h2>
+  <div class="shots">
+    <figure><img src="../screenshots/18_logout_confirm.png" style="height:180mm"><figcaption><b>Screenshot 19:</b> Logout confirmation</figcaption></figure>
+    <figure><img src="../screenshots/19_after_logout.png" style="height:180mm"><figcaption><b>Screenshot 20:</b> Back on the Home page</figcaption></figure>
+  </div>
+</div>
+
+<!-- ===================== E. FIREBASE SCREENSHOTS ===================== -->
+<div class="page rep">
+  <h2 style="margin-top:0">E. Firebase Screenshots</h2>
+  <h4>Firebase Authentication: registered user accounts</h4>
+  {{FB_AUTH}}
+  <h4 style="margin-top:14px">Cloud Firestore: service records</h4>
+  {{FB_FIRESTORE}}
+</div>
+
+</body>
+</html>
